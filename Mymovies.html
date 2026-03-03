@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Movies - Cine Book</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-bottom: 1px solid #333;
+        }
+        .header h1 {
+            color: #e50914;
+            margin: 0;
+        }
+        .menu {
+            margin-top: 15px;
+        }
+        .menu a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1rem;
+        }
+        .menu a.active {
+            color: #e50914;
+            font-weight: bold;
+        }
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+        .movie-card {
+            background-color: #1f1f1f;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .movie-card:hover {
+            transform: translateY(-5px);
+        }
+        .movie-poster {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            background-color: #333;
+        }
+        .movie-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .movie-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+            line-height: 1.3;
+        }
+        .movie-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: #ccc;
+            flex-wrap: wrap;
+        }
+        .movie-rating {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        .movie-description {
+            font-size: 0.9rem;
+            color: #999;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+        .edit-btn, .delete-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+        .edit-btn {
+            background-color: #ffd700;
+            color: #000;
+        }
+        .edit-btn:hover {
+            background-color: #e6c200;
+        }
+        .delete-btn {
+            background-color: #e50914;
+            color: white;
+        }
+        .delete-btn:hover {
+            background-color: #b20710;
+        }
+        .empty-message {
+            text-align: center;
+            padding: 50px;
+            color: #666;
+            font-size: 1.2rem;
+        }
+        .empty-message a {
+            color: #e50914;
+        }
+        
+        /* Edit Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background-color: #1f1f1f;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-content h2 {
+            margin-top: 0;
+            color: #e50914;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            background-color: #2a2a2a;
+            color: #fff;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e50914;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .modal-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        .save-btn {
+            background-color: #e50914;
+            color: white;
+        }
+        .save-btn:hover {
+            background-color: #b20710;
+        }
+        .cancel-btn {
+            background-color: #333;
+            color: white;
+        }
+        .cancel-btn:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <img src="Gemini_Generated_Image_k7nu96k7nu96k7nu.png" class="logo" alt="Cine Book Logo" style="height: 40px;">
+        <h1>Cine Book</h1>
+
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="addmovies.html">Add Movies</a>
+            <a class="active" href="mymovies.html">My Movies</a>
+        </div>
+    </div>
+
+    <!-- PAGE TITLE -->
+    <h2 style="text-align:center;">My Movie Collection</h2>
+
+    <!-- MOVIE LIST -->
+    <div id="movieList" class="movie-grid"></div>
+
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <h2>Edit Movie</h2>
+        <form id="editForm">
+            <input type="hidden" id="editId">
+            
+            <div class="form-group">
+                <label for="editName">Movie Name</label>
+                <input type="text" id="editName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editGenre">Genre</label>
+                <input type="text" id="editGenre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editYear">Year</label>
+                <input type="number" id="editYear" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editLanguage">Language</label>
+                <input type="text" id="editLanguage" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editRating">Rating (1-10)</label>
+                <input type="number" id="editRating" min="1" max="10" step="0.1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editPoster">Poster Image URL</label>
+                <input type="text" id="editPoster" required>
+            </div>
+
+            <div class="form-group">
+                <label for="editDescription">Description</label>
+                <textarea id="editDescription" rows="4" required></textarea>
+            </div>
+
+            <div class="modal-buttons">
+                <button type="button" class="modal-btn cancel-btn" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="modal-btn save-btn">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</div>
+
+<!-- JavaScript to Load and Display Data -->
+<script>
+    // Load movies from LocalStorage
+    let movies = JSON.parse(localStorage.getItem('cineBookMovies')) || [];
+    const movieList = document.getElementById('movieList');
+    const editModal = document.getElementById('editModal');
+    const editForm = document.getElementById('editForm');
+
+    // Display movies
+    function displayMovies() {
+        movieList.innerHTML = '';
+        
+        if (movies.length === 0) {
+            movieList.innerHTML = '<div class="empty-message">No movies added yet. <a href="addmovies.html" style="color: #e50914;">Add your first movie!</a></div>';
+            return;
+        }
+        
+        movies.forEach(movie => {
+            const card = document.createElement('div');
+            card.className = 'movie-card';
+            card.innerHTML = `
+                <img src="${movie.poster}" alt="${movie.name}" class="movie-poster" onerror="this.src='https://via.placeholder.com/300x450?text=No+Poster'">
+                <div class="movie-info">
+                    <h3 class="movie-title">${movie.name}</h3>
+                    <div class="movie-meta">
+                        <span>📅 ${movie.year}</span>
+                        <span>🎭 ${movie.genre}</span>
+                        <span>🌍 ${movie.language}</span>
+                    </div>
+                    <div class="movie-meta">
+                        <span class="movie-rating">⭐ ${movie.rating}/10</span>
+                    </div>
+                    <p class="movie-description">${movie.description}</p>
+                    <div class="action-buttons">
+                        <button class="edit-btn" onclick="openEditModal(${movie.id})">Edit</button>
+                        <button class="delete-btn" onclick="deleteMovie(${movie.id})">Delete</button>
+                    </div>
+                </div>
+            `;
+            movieList.appendChild(card);
+        });
+    }
+
+    // Open Edit Modal
+    function openEditModal(id) {
+        const movie = movies.find(m => m.id === id);
+        if (movie) {
+            document.getElementById('editId').value = movie.id;
+            document.getElementById('editName').value = movie.name;
+            document.getElementById('editGenre').value = movie.genre;
+            document.getElementById('editYear').value = movie.year;
+            document.getElementById('editLanguage').value = movie.language;
+            document.getElementById('editRating').value = movie.rating;
+            document.getElementById('editPoster').value = movie.poster;
+            document.getElementById('editDescription').value = movie.description;
+            editModal.classList.add('active');
+        }
+    }
+
+    // Close Edit Modal
+    function closeModal() {
+        editModal.classList.remove('active');
+        editForm.reset();
+    }
+
+    // Save Edited Movie
+    editForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const id = parseInt(document.getElementById('editId').value);
+        const updatedMovie = {
+            id: id,
+            name: document.getElementById('editName').value,
+            genre: document.getElementById('editGenre').value,
+            year: document.getElementById('editYear').value,
+            language: document.getElementById('editLanguage').value,
+            rating: document.getElementById('editRating').value,
+            poster: document.getElementById('editPoster').value,
+            description: document.getElementById('editDescription').value
+        };
+
+        // Update movie in array
+        const index = movies.findIndex(m => m.id === id);
+        if (index !== -1) {
+            movies[index] = updatedMovie;
+            localStorage.setItem('cineBookMovies', JSON.stringify(movies));
+            displayMovies();
+            closeModal();
+            alert('Movie Updated Successfully!');
+        }
+    });
+
+    // Delete movie function
+    function deleteMovie(id) {
+        if (confirm('Are you sure you want to delete this movie?')) {
+            movies = movies.filter(movie => movie.id !== id);
+            localStorage.setItem('cineBookMovies', JSON.stringify(movies));
+            displayMovies();
+        }
+    }
+
+    // Close modal when clicking outside
+    editModal.addEventListener('click', function(e) {
+        if (e.target === editModal) {
+            closeModal();
+        }
+    });
+
+    // Initial display
+    displayMovies();
+</script>
+
+</body>
+</html>

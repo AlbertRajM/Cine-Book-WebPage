@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Movies - Cine Book</title>
+    <link rel="stylesheet" href="style.css">
+    
+    
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <img src="Gemini_Generated_Image_k7nu96k7nu96k7nu.png" class="logo" alt="Cine Book Logo" style="height: 40px;">
+        <h1>Cine Book</h1>
+
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a class="active" href="addmovies.html">Add Movies</a>
+            <a href="mymovies.html">My Movies</a>
+        </div>
+    </div>
+
+    <!-- PAGE TITLE -->
+    <h2 style="text-align:center; margin-top: 30px;">Add Your Movie</h2>
+
+    <!-- Form with JavaScript to save data -->
+    <form id="movieForm" class="form-container">
+
+        <div class="form-group">
+            <label for="name">Movie Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter movie title" required>
+        </div>
+
+        <div class="form-group">
+            <label for="genre">Genre</label>
+            <input type="text" id="genre" name="genre" placeholder="e.g. Action, Drama" required>
+        </div>
+
+        <div class="form-group">
+            <label for="year">Year</label>
+            <input type="number" id="year" name="year" placeholder="2024" required>
+        </div>
+
+        <div class="form-group">
+            <label for="language">Language</label>
+            <input type="text" id="language" name="language" placeholder="e.g. English, Hindi" required>
+        </div>
+
+        <div class="form-group">
+            <label for="rating">Rating (1-10)</label>
+            <input type="number" id="rating" name="rating" placeholder="8.5" min="1" max="10" step="0.1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="poster">Poster Image URL</label>
+            <input type="text" id="poster" name="poster" placeholder="https://example.com/poster.jpg" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" placeholder="Write a short review or plot summary..." rows="5" required></textarea>
+        </div>
+
+        <button type="submit" class="main-btn">Add Movie</button>
+
+    </form>
+
+</div>
+
+<!-- JavaScript to Save Data -->
+<script>
+    document.getElementById('movieForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // Stop page from reloading
+
+        // Get values from form
+        const movie = {
+            id: Date.now(), // Unique ID
+            name: document.getElementById('name').value,
+            genre: document.getElementById('genre').value,
+            year: document.getElementById('year').value,
+            language: document.getElementById('language').value,
+            rating: document.getElementById('rating').value,
+            poster: document.getElementById('poster').value,
+            description: document.getElementById('description').value
+        };
+
+        // Get existing movies from LocalStorage
+        let movies = JSON.parse(localStorage.getItem('cineBookMovies')) || [];
+        
+        // Add new movie
+        movies.push(movie);
+
+        // Save back to LocalStorage
+        localStorage.setItem('cineBookMovies', JSON.stringify(movies));
+
+        // Show success message
+        alert('Movie Added Successfully!');
+        
+        // Redirect to My Movies page
+        window.location.href = 'mymovies.html';
+    });
+</script>
+
+</body>
+</html>

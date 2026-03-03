@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library - Cine Book</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-bottom: 1px solid #333;
+        }
+        .header h1 {
+            color: #e50914;
+            margin: 0;
+        }
+        .menu {
+            margin-top: 15px;
+        }
+        .menu a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1rem;
+        }
+        .menu a.active {
+            color: #e50914;
+            font-weight: bold;
+        }
+        
+        /* Library Header */
+        .library-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .library-title h2 {
+            margin: 0;
+            color: #fff;
+        }
+        .library-title p {
+            color: #999;
+            margin: 5px 0 0 0;
+        }
+        
+        /* Search & Filter */
+        .search-filter {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            background-color: #1f1f1f;
+            color: #fff;
+            font-size: 1rem;
+        }
+        .search-box input:focus {
+            outline: none;
+            border-color: #e50914;
+        }
+        .filter-select {
+            padding: 12px 15px;
+            border: 1px solid #333;
+            border-radius: 5px;
+            background-color: #1f1f1f;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .filter-select:focus {
+            outline: none;
+            border-color: #e50914;
+        }
+        
+        /* Library Grid */
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+        }
+        .library-card {
+            background-color: #1f1f1f;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .library-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(229, 9, 20, 0.3);
+        }
+        .library-poster {
+            width: 100%;
+            height: 375px;
+            object-fit: cover;
+            background-color: #333;
+        }
+        .library-info {
+            padding: 15px;
+        }
+        .library-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #fff;
+            line-height: 1.3;
+        }
+        .library-meta {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #ccc;
+            flex-wrap: wrap;
+        }
+        .library-rating {
+            color: #ffd700;
+            font-weight: bold;
+        }
+        .library-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background-color: #333;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: #ccc;
+        }
+        .tag.genre {
+            background-color: #e50914;
+            color: #fff;
+        }
+        .tag.language {
+            background-color: #333;
+            color: #ccc;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #666;
+        }
+        .empty-state h3 {
+            color: #999;
+            margin-bottom: 10px;
+        }
+        .empty-state a {
+            color: #e50914;
+            text-decoration: none;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #1f1f1f;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e50914;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <img src="Gemini_Generated_Image_k7nu96k7nu96k7nu.png" class="logo" alt="Cine Book Logo" style="height: 40px;">
+        <h1>Cine Book</h1>
+
+        <div class="menu">
+            <a href="index.html">Home</a>
+            <a href="addmovies.html">Add Movies</a>
+            <a href="mymovies.html">My Movies</a>
+            <a class="active" href="library.html">Library</a>
+        </div>
+    </div>
+
+    <!-- LIBRARY HEADER -->
+    <div class="library-header">
+        <div class="library-title">
+            <h2>📚 Movie Library</h2>
+            <p>Browse and discover your entire collection</p>
+        </div>
+        
+        <div class="search-filter">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search movies...">
+            </div>
+            <select id="genreFilter" class="filter-select">
+                <option value="">All Genres</option>
+                <option value="Action">Action</option>
+                <option value="Drama">Drama</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+                <option value="Horror">Horror</option>
+                <option value="Romance">Romance</option>
+                <option value="Thriller">Thriller</option>
+            </select>
+            <select id="ratingFilter" class="filter-select">
+                <option value="">All Ratings</option>
+                <option value="9">9+ Stars</option>
+                <option value="8">8+ Stars</option>
+                <option value="7">7+ Stars</option>
+                <option value="6">6+ Stars</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number" id="totalMovies">0</div>
+            <div class="stat-label">Total Movies</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="avgRating">0</div>
+            <div class="stat-label">Average Rating</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number" id="totalGenres">0</div>
+            <div class="stat-label">Genres</div>
+        </div>
+    </div>
+
+    <!-- LIBRARY GRID -->
+    <div id="libraryGrid" class="library-grid"></div>
+
+</div>
+
+<!-- JavaScript for Library -->
+<script>
+    // Load movies from LocalStorage
+    let movies = JSON.parse(localStorage.getItem('cineBookMovies')) || [];
+    const libraryGrid = document.getElementById('libraryGrid');
+    const searchInput = document.getElementById('searchInput');
+    const genreFilter = document.getElementById('genreFilter');
+    const ratingFilter = document.getElementById('ratingFilter');
+
+    // Display movies
+    function displayLibrary(filteredMovies = movies) {
+        libraryGrid.innerHTML = '';
+        
+        // Update stats
+        document.getElementById('totalMovies').textContent = movies.length;
+        document.getElementById('totalGenres').textContent = new Set(movies.map(m => m.genre)).size;
+        const avgRating = movies.length > 0 
+            ? (movies.reduce((sum, m) => sum + parseFloat(m.rating), 0) / movies.length).toFixed(1)
+            : 0;
+        document.getElementById('avgRating').textContent = avgRating;
+
+        if (filteredMovies.length === 0) {
+            libraryGrid.innerHTML = `
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <h3>No movies found</h3>
+                    <p>Try adjusting your search or filters</p>
+                    <p><a href="addmovies.html">Add your first movie</a></p>
+                </div>
+            `;
+            return;
+        }
+
+        filteredMovies.forEach(movie => {
+            const card = document.createElement('div');
+            card.className = 'library-card';
+            card.innerHTML = `
+                <img src="${movie.poster}" alt="${movie.name}" class="library-poster" onerror="this.src='https://via.placeholder.com/300x450?text=No+Poster'">
+                <div class="library-info">
+                    <h3 class="library-title">${movie.name}</h3>
+                    <div class="library-meta">
+                        <span>📅 ${movie.year}</span>
+                        <span>🌍 ${movie.language}</span>
+                        <span class="library-rating">⭐ ${movie.rating}/10</span>
+                    </div>
+                    <div class="library-tags">
+                        <span class="tag genre">${movie.genre}</span>
+                        <span class="tag language">${movie.language}</span>
+                    </div>
+                </div>
+            `;
+            libraryGrid.appendChild(card);
+        });
+    }
+
+    // Filter movies
+    function filterMovies() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const selectedGenre = genreFilter.value;
+        const selectedRating = ratingFilter.value;
+
+        const filtered = movies.filter(movie => {
+            const matchesSearch = movie.name.toLowerCase().includes(searchTerm) || 
+                                 movie.description.toLowerCase().includes(searchTerm);
+            const matchesGenre = selectedGenre ? movie.genre === selectedGenre : true;
+            const matchesRating = selectedRating ? parseFloat(movie.rating) >= parseFloat(selectedRating) : true;
+            
+            return matchesSearch && matchesGenre && matchesRating;
+        });
+
+        displayLibrary(filtered);
+    }
+
+    // Event Listeners
+    searchInput.addEventListener('input', filterMovies);
+    genreFilter.addEventListener('change', filterMovies);
+    ratingFilter.addEventListener('change', filterMovies);
+
+    // Initial display
+    displayLibrary();
+</script>
+
+</body>
+</html>
